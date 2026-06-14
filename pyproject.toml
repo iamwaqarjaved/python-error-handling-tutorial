@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "python-error-handling-tutorial"
+version = "1.0.0"
+description = "Runnable tutorial for Python error-handling and robustness patterns"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "tenacity>=8.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.11.0",
+    "requests-mock>=1.11.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+]
+log_cli = true
+log_cli_level = "WARNING"
+markers = [
+    "slow: marks tests as slow (use -m 'not slow' to skip)",
+    "integration: marks tests that require external services",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*", "*/examples/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
