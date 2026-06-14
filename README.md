@@ -21,7 +21,7 @@
 
 ```bash
 # 1. Clone
-git clone https://github.com/YOUR_ORG/python-error-handling-tutorial.git
+git clone https://github.com/iamwaqarjaved/python-error-handling-tutorial.git
 cd python-error-handling-tutorial
 
 # 2. Create virtual environment
